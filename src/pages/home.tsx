@@ -1,5 +1,5 @@
-import { FaEnvelope, FaGithub, FaLinkedin, FaPhone, FaWhatsapp } from "react-icons/fa6";
-import { SiHuggingface } from "react-icons/si";
+import { FaEnvelope, FaGithub, FaLinkedin, FaPhone, FaWhatsapp, FaDatabase, FaChartColumn, FaRobot, FaTerminal } from "react-icons/fa6";
+import { SiPython, SiPandas, SiDuckdb, SiPytorch, SiHuggingface, SiJavascript, SiReact, SiNextdotjs, SiNodedotjs, SiMysql, SiPostgresql } from "react-icons/si";
 import { StrictMode, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Nav, Pill } from "@/components/site";
@@ -178,66 +178,75 @@ function App() {
           </div>
         </section>
 
-        <section id="sobre" aria-labelledby="t-sobre" className="mx-auto max-w-6xl px-5 py-10">
-          <h2 id="t-sobre" className="text-center text-5xl sm:text-6xl">Sobre <em>mim.</em></h2>
-          <p className="mx-auto mt-6 max-w-3xl text-center font-serif text-3xl leading-snug text-balance sm:text-4xl">
+        <section id="sobre" aria-labelledby="t-sobre" className="mx-auto max-w-5xl px-5 py-16">
+          <h2 id="t-sobre" className="text-2xl text-muted-foreground italic">Sobre mim</h2>
+          <p className="mt-3 max-w-3xl font-serif text-4xl leading-tight text-balance sm:text-5xl">
             Construo, meço e mostro o resultado, <em>inclusive quando ele não sai como eu esperava.</em>
           </p>
+          <div className="mt-6 max-w-2xl space-y-3 text-lg leading-relaxed text-muted-foreground">
+            <p>Sou o Arthur, moro em São Bernardo do Campo e estudo Ciência de Dados no SENAI. Antes fiz o técnico em Desenvolvimento de Sistemas.</p>
+            <p>Gosto de pegar um dado ou um modelo de IA, transformar em algo que dá para usar e testar se funciona de verdade. Procuro meu primeiro estágio em dados, IA ou BI, de manhã ou à tarde.</p>
+          </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-12">
-            <div className="flex min-h-72 flex-col justify-between gap-10 rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10 md:col-span-7">
-              <div>
-                <h3 className="text-4xl sm:text-5xl">Tecnólogo em <em>Ciência de Dados</em></h3>
-                <p className="mt-3 text-primary-foreground/70">SENAI Paulo Antonio Skaf, noturno.</p>
+          <ul className="mt-12 border-t">
+            {[
+              ["2026 — 2027", "Ciência de Dados", "Tecnólogo, SENAI, noturno"],
+              ["2024 — 2025", "Desenvolvimento de Sistemas", "Técnico, SENAI"],
+              ["C2", "Inglês avançado", "EF SET 81/100, conversação C1"],
+              ["Cursos", "Trilhas Microsoft", "AZ-900, AI-900 e PL-900"],
+            ].map(([quando, o_que, onde]) => (
+              <li key={o_que} className="group grid items-baseline gap-x-8 gap-y-1 border-b py-5 md:grid-cols-[9rem_1fr_auto]">
+                <span className="text-sm text-muted-foreground tabular-nums">{quando}</span>
+                <span className="font-serif text-3xl transition duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-2 group-hover:italic motion-reduce:transform-none">{o_que}</span>
+                <span className="text-sm text-muted-foreground">{onde}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {([
+              ["Dados", [
+                ["Python", SiPython, "#3776ab", "#fff", "Olist", "olist"],
+                ["SQL", FaDatabase, "#0f766e", "#fff", "Olist", "olist"],
+                ["pandas", SiPandas, "#150458", "#fff", "Tricolor", "tricolor"],
+                ["DuckDB", SiDuckdb, "#fff000", "#141414", "Olist", "olist"],
+                ["Power BI", FaChartColumn, "#f2c811", "#141414", "Dashboard", "dashboard"],
+              ]],
+              ["IA", [
+                ["PyTorch", SiPytorch, "#ee4c2c", "#141414", "Modelo do zero", "modelo"],
+                ["Hugging Face", SiHuggingface, "#ffd21e", "#141414", "Modelo do zero", "modelo"],
+                ["APIs de LLM", FaRobot, "#5b43d6", "#fff", "Only English", "only-english"],
+                ["Engenharia de prompt", FaTerminal, "#141414", "#fff", "Only English", "only-english"],
+              ]],
+              ["Web", [
+                ["JavaScript", SiJavascript, "#f7df1e", "#141414", "BemPlantado", "bemplantado"],
+                ["React", SiReact, "#61dafb", "#141414", "Zelos", "zelos"],
+                ["Next.js", SiNextdotjs, "#000000", "#fff", "Zelos", "zelos"],
+                ["Node.js", SiNodedotjs, "#3c873a", "#fff", "Zelos", "zelos"],
+                ["MySQL", SiMysql, "#00618a", "#fff", "Zelos", "zelos"],
+                ["PostgreSQL", SiPostgresql, "#336791", "#fff", "BemPlantado", "bemplantado"],
+              ]],
+            ] as const).map(([grupo, itens]) => (
+              <div key={grupo} className="rounded-3xl border bg-card p-3">
+                <h3 className="px-3 pt-2 pb-3 text-3xl italic">{grupo}</h3>
+                <ul>
+                  {itens.map(([item, Logo, cor, tinta, projeto, id]) => (
+                    <li key={item} style={{ "--marca": cor, "--tinta": tinta } as CSSProperties}>
+                      <a
+                        href={`#${id}`}
+                        className="group flex items-center gap-3 rounded-2xl p-2 transition-colors duration-200 hover:bg-(--marca) hover:text-(--tinta) focus-visible:bg-(--marca) focus-visible:text-(--tinta)"
+                      >
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--marca)_14%,white)] text-[color-mix(in_srgb,var(--marca)_70%,black)] transition duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-8 group-hover:scale-110 group-hover:bg-white/90 motion-reduce:transform-none">
+                          <Logo aria-hidden="true" className="size-5" />
+                        </span>
+                        <span className="text-sm font-medium">{item}</span>
+                        <span className="ml-auto pr-2 text-right text-xs text-muted-foreground group-hover:text-(--tinta) group-focus-visible:text-(--tinta)">{projeto}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div aria-label="Cursando, de 2026 a dezembro de 2027">
-                <div className="h-px bg-primary-foreground/30">
-                  <div className="h-px w-1/2 bg-primary-foreground" />
-                </div>
-                <div className="mt-3 flex justify-between text-sm text-primary-foreground/70">
-                  <span>2026</span>
-                  <span>Conclusão em dez/2027</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center justify-center rounded-3xl border bg-card p-8 text-center md:col-span-5">
-              <p className="font-serif text-[9rem] leading-none">C2</p>
-              <h3 className="mt-2 text-3xl">Inglês avançado</h3>
-              <p className="mt-2 text-sm text-muted-foreground">EF SET 81/100. Conversação C1.</p>
-            </div>
-
-            <div className="rounded-3xl border bg-card p-8 md:col-span-5">
-              <h3 className="text-3xl">Técnico em <em>Desenvolvimento de Sistemas</em></h3>
-              <p className="mt-3 text-muted-foreground">SENAI Armando de Arruda Pereira, 2024 a 2025.</p>
-            </div>
-
-            <div className="rounded-3xl border bg-card p-8 md:col-span-7">
-              <h3 className="text-3xl">Trilhas preparatórias <em>Microsoft</em></h3>
-              <p className="mt-3 text-muted-foreground">Cursos feitos pelo SENAI.</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {["AZ-900 · Azure", "AI-900 · Azure AI", "PL-900 · Power Platform"].map((c) => (
-                  <li key={c} className="rounded-full border px-4 py-2 text-sm">{c}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="grid gap-8 rounded-3xl border bg-card p-8 sm:p-10 md:col-span-12 md:grid-cols-3">
-              {[
-                ["Dados", ["Python", "pandas", "NumPy", "SQL", "DuckDB", "Power BI", "DAX", "Excel"]],
-                ["Inteligência artificial", ["PyTorch", "Hugging Face", "APIs de LLM", "Engenharia de prompt", "Avaliação de modelos"]],
-                ["Desenvolvimento", ["JavaScript", "React", "Next.js", "Node.js", "Express", "MySQL", "PostgreSQL"]],
-              ].map(([grupo, itens]) => (
-                <div key={grupo as string}>
-                  <h3 className="text-3xl italic">{grupo}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {(itens as string[]).map((item) => (
-                      <li key={item} className="rounded-full bg-secondary px-3.5 py-1.5 text-sm">{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </section>
 
